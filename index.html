@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chromify - AI Palette Generator</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/darkmode.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Hero Header -->
+        <header class="hero-header fade-in-up">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h1>Chromify</h1>
+            </div>
+            <p class="subtitle">AI-Powered Premium Color Palette Generator</p>
+            <div class="header-actions">
+                <div class="history-controls">
+                    <button class="btn btn-icon btn-sm ripple" id="btn-undo" disabled title="Undo">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </button>
+                    <button class="btn btn-icon btn-sm ripple" id="btn-redo" disabled title="Redo">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+                <button id="generate-btn" class="btn btn-primary ripple">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    Generate Palette
+                </button>
+                <button id="theme-toggle" class="btn btn-icon ripple" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-sun sun-icon"></i>
+                    <i class="fa-solid fa-moon moon-icon" style="display: none;"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-grid">
+            <!-- Left Column: Typography & Info -->
+            <section class="info-section fade-in-up stagger-1">
+                <div class="card typography-card">
+                    <h2 class="section-title">Typography</h2>
+                    <div class="typo-family">
+                        <span class="typo-large">Urbanist</span>
+                        <p class="typo-desc">Urbanist is a low-contrast, geometric sans-serif inspired by Modernist typography and design.</p>
+                    </div>
+                    
+                    <div class="typo-grid">
+                        <div class="typo-example">
+                            <h1 class="h1">H1</h1>
+                            <span class="typo-spec">46/56 Bold</span>
+                        </div>
+                        <div class="typo-example">
+                            <h2 class="h2">H2</h2>
+                            <span class="typo-spec">20/24 SemiBold</span>
+                        </div>
+                        <div class="typo-example">
+                            <h3 class="h3">H3</h3>
+                            <span class="typo-spec">18/22 Medium</span>
+                        </div>
+                        <div class="typo-example">
+                            <h4 class="h4">H4</h4>
+                            <span class="typo-spec">16/22 Medium</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card gradient-card mt-4">
+                    <h2 class="section-title">Gradient Generator</h2>
+                    <div class="gradient-preview" id="gradient-preview"></div>
+                    <div class="gradient-controls">
+                        <button class="btn btn-outline btn-sm ripple" id="grad-linear">Linear</button>
+                        <button class="btn btn-outline btn-sm ripple" id="grad-radial">Radial</button>
+                        <button class="btn btn-primary btn-sm ripple" id="copy-grad">Copy CSS</button>
+                    </div>
+                </div>
+
+                <div class="card ai-tools-card mt-4">
+                    <h2 class="section-title" style="margin-bottom: 8px;">Palette Engine</h2>
+                    <div style="color: var(--text-muted); font-size: 14px; margin-bottom: 24px;">AI Generation & Editing</div>
+
+                    <!-- Input Group -->
+                    <div style="margin-bottom: 24px;">
+                        <form id="ai-form" class="input-group">
+                            <input type="text" id="ai-input" class="form-input" placeholder="e.g. coffee shop, neon cyberpunk, #2563EB" autocomplete="off">
+                            <select id="mode-select" class="form-select" style="max-width: 140px;">
+                                <option value="random">Auto-Detect</option>
+                                <option value="analogous">Analogous</option>
+                                <option value="complementary">Complementary</option>
+                                <option value="triadic">Triadic</option>
+                                <option value="split-complementary">Split Complementary</option>
+                                <option value="tetradic">Tetradic</option>
+                                <option value="monochromatic">Monochromatic</option>
+                            </select>
+                            <button type="submit" class="btn btn-primary" id="btn-generate">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Draw
+                            </button>
+                        </form>
+                        <div id="detected-theme-container" style="display: none; font-size: 12px; margin-top: 8px; color: var(--text-main); font-weight: 500; padding-left: 4px;"></div>
+                    </div>
+                    
+                    <div class="image-upload-wrapper mt-4">
+                        <label class="btn btn-outline btn-sm ripple" style="width: 100%; text-align: center;">
+                            Extract Colors from Image
+                            <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Color Palette & Tools -->
+            <section class="palette-section fade-in-up stagger-2">
+                <div class="palette-container" id="palette-container">
+                    <!-- Color cards injected via JS -->
+                </div>
+                
+                <div class="card tools-card mt-4">
+                     <h2 class="section-title">Export & Preview</h2>
+                     <div class="tools-grid">
+                         <button class="btn btn-secondary ripple" id="open-ui-preview">UI Preview Mode</button>
+                         <button class="btn btn-secondary ripple" id="open-compare">Compare Palette</button>
+                         <button class="btn btn-secondary ripple" id="export-tailwind">Export Tailwind</button>
+                         <button class="btn btn-secondary ripple" id="export-css">Export CSS</button>
+                         <button class="btn btn-secondary ripple" id="export-json">Export JSON</button>
+                         <button class="btn btn-secondary ripple" id="export-png">Export PNG</button>
+                         <button class="btn btn-primary ripple" id="save-palette">Save Palette</button>
+                     </div>
+                </div>
+
+                <div class="card saved-palettes-card mt-4">
+                    <div class="flex-between">
+                        <h2 class="section-title">Saved Palettes</h2>
+                        <button class="btn btn-icon btn-sm" id="clear-saved" title="Clear all saved" aria-label="Clear Saved">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                    <div id="saved-palettes-list" class="saved-palettes-list">
+                        <!-- Saved palettes injected via JS -->
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Toast Notification -->
+        <div id="toast" class="toast">Copied!</div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/color-mapper.js"></script>
+    <script src="js/theme-generator.js"></script>
+    <script src="js/color-name.js"></script>
+    <script src="js/psychology.js"></script>
+    <script src="js/color-search.js"></script>
+    <script src="js/color-info.js"></script>
+    
+    <script src="js/history.js"></script>
+    <script src="js/harmony.js"></script>
+    <script src="js/ui-preview.js"></script>
+    <script src="js/compare.js"></script>
+    <script src="js/image-extractor.js"></script>
+    
+    <script src="js/storage.js"></script>
+    <script src="js/accessibility.js"></script>
+    <script src="js/gradient.js"></script>
+    <script src="js/export.js"></script>
+    <script src="js/palette.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

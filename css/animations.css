@@ -1,0 +1,82 @@
+/* animations.css - Premium UI Animations */
+
+/* Ripple Effect Base */
+.ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple-span {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple-anim 0.6s linear;
+    background-color: rgba(255, 255, 255, 0.7);
+    pointer-events: none;
+}
+
+[data-theme="dark"] .btn-secondary .ripple-span {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary .ripple-span, .btn-outline .ripple-span {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+@keyframes ripple-anim {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Page Load Fade-In Up */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Gradient Background Move */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Lock Bounce */
+@keyframes lockBounce {
+    0% { transform: scale(1) rotate(0); }
+    40% { transform: scale(1.2) rotate(-10deg); }
+    70% { transform: scale(0.9) rotate(5deg); }
+    100% { transform: scale(1) rotate(0); }
+}
+
+.lock-animate {
+    animation: lockBounce 0.4s ease-out;
+}
+
+/* Color morph transition (Applied via JS changing inline background) */
+/* Requires css transition on the element, set in .color-block */
+
+/* Pulse border for copy hint */
+@keyframes copyPulse {
+    0% { box-shadow: 0 0 0 0 rgba(0,0,0,0.1); }
+    70% { box-shadow: 0 0 0 10px rgba(0,0,0,0); }
+    100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+}
+
+.copy-pulse {
+    animation: copyPulse 0.5s ease;
+}
