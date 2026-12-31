@@ -1,4 +1,4 @@
-/* animations.css - Premium UI Animations */
+/* animations.css - UI Animations & Reduced Motion Support */
 
 /* Ripple Effect Base */
 .ripple {
@@ -34,7 +34,7 @@
 .fade-in-up {
     opacity: 0;
     transform: translateY(24px);
-    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .stagger-1 { animation-delay: 0.1s; }
@@ -67,16 +67,28 @@
     animation: lockBounce 0.4s ease-out;
 }
 
-/* Color morph transition (Applied via JS changing inline background) */
-/* Requires css transition on the element, set in .color-block */
-
 /* Pulse border for copy hint */
 @keyframes copyPulse {
-    0% { box-shadow: 0 0 0 0 rgba(0,0,0,0.1); }
-    70% { box-shadow: 0 0 0 10px rgba(0,0,0,0); }
-    100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+    0% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.15); }
+    70% { box-shadow: 0 0 0 10px rgba(0, 0, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
 }
 
 .copy-pulse {
     animation: copyPulse 0.5s ease;
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .fade-in-up {
+        opacity: 1;
+        transform: none;
+    }
 }

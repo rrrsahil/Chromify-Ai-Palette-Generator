@@ -1,46 +1,45 @@
 // ui-preview.js - Real UI Preview Modal Logic
 
 document.addEventListener('DOMContentLoaded', () => {
-    
-    // Inject Modal HTML into body if not exists
     const modalHTML = `
-    <div id="ui-preview-modal" class="modal-overlay" style="display: none;">
+    <div id="ui-preview-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ui-preview-title" style="display: none;">
         <div class="modal-content fade-in-up">
             <div class="modal-header">
-                <h3>Real UI Preview</h3>
-                <button class="btn-icon btn-sm" id="close-preview">×</button>
+                <h3 id="ui-preview-title"><i class="fa-solid fa-desktop" aria-hidden="true"></i> Live UI Preview</h3>
+                <button type="button" class="btn-icon btn-sm" id="close-preview" aria-label="Close UI Preview">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
             <div class="modal-body" id="preview-sandbox">
-                <!-- Sandbox UI -->
                 <nav class="preview-navbar">
-                    <div class="preview-logo">Brand.</div>
+                    <div class="preview-logo">Chromify.</div>
                     <div class="preview-links">
                         <span class="preview-link active">Home</span>
                         <span class="preview-link">Features</span>
                         <span class="preview-link">Pricing</span>
                     </div>
-                    <button class="preview-btn-primary nav-btn">Sign Up</button>
+                    <button type="button" class="preview-btn-primary nav-btn">Sign Up</button>
                 </nav>
 
                 <div class="preview-hero">
-                    <h1 class="preview-title">Build faster with beautiful colors.</h1>
-                    <p class="preview-text">Experience this palette applied directly to web components.</p>
+                    <h1 class="preview-title">Build faster with balanced colors.</h1>
+                    <p class="preview-text">Experience your active palette applied directly to real UI components.</p>
                     <div class="preview-actions">
-                        <button class="preview-btn-primary">Get Started</button>
-                        <button class="preview-btn-secondary">Documentation</button>
+                        <button type="button" class="preview-btn-primary">Get Started</button>
+                        <button type="button" class="preview-btn-secondary">Documentation</button>
                     </div>
                 </div>
 
                 <div class="preview-grid">
                     <div class="preview-card">
-                        <div class="preview-card-icon">✧</div>
-                        <h4>Feature One</h4>
-                        <p class="preview-text">Components automatically inherit colors securely.</p>
+                        <div class="preview-card-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <h4>Instant Harmony</h4>
+                        <p class="preview-text">Components automatically inherit primary, surface, and accent tokens.</p>
                     </div>
                     <div class="preview-card">
-                        <div class="preview-card-icon">✦</div>
-                        <h4>Feature Two</h4>
-                        <p class="preview-text">Soft shadows and contrast ratios are handled natively.</p>
+                        <div class="preview-card-icon"><i class="fa-solid fa-universal-access"></i></div>
+                        <h4>Accessible Contrast</h4>
+                        <p class="preview-text">Text legibility and WCAG contrast ratios are calculated dynamically.</p>
                     </div>
                 </div>
             </div>
@@ -52,22 +51,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const modal = document.getElementById('ui-preview-modal');
     const closeBtn = document.getElementById('close-preview');
-    const openBtn = document.getElementById('open-ui-preview'); // Expected to exist in updated index.html
+    const openBtn = document.getElementById('open-ui-preview');
 
-    if(closeBtn) {
+    if (closeBtn) {
         closeBtn.addEventListener('click', () => {
             modal.style.display = 'none';
         });
     }
 
-    if(openBtn) {
+    if (openBtn) {
         openBtn.addEventListener('click', () => {
             updatePreviewColors();
             modal.style.display = 'flex';
         });
     }
 
-    // Close on background click
     window.addEventListener('click', (e) => {
         if (e.target === modal) {
             modal.style.display = 'none';
@@ -77,29 +75,29 @@ document.addEventListener('DOMContentLoaded', () => {
     function updatePreviewColors() {
         if (!window.PaletteState) return;
         const colors = window.PaletteState.colors.map(c => c.hex);
-        
-        // Define roles based on index (assuming 5 colors generated)
+
         const primary = colors[0];
         const secondary = colors[1];
         const accent = colors[2];
-        const bg = colors[4]; // Usually lightest or darkest depending on palette
         const surface = colors[3];
-        const text = window.Accessibility ? window.Accessibility.getContrastTextColor(bg) : '#111';
+        const bg = colors[4];
+        const text = window.Accessibility ? window.Accessibility.getContrastTextColor(bg) : '#1F2937';
+        const surfaceText = window.Accessibility ? window.Accessibility.getContrastTextColor(surface) : '#1F2937';
+        const primaryText = window.Accessibility ? window.Accessibility.getContrastTextColor(primary) : '#FFFFFF';
+        const secondaryText = window.Accessibility ? window.Accessibility.getContrastTextColor(secondary) : '#1F2937';
 
         const sandbox = document.getElementById('preview-sandbox');
-        
         sandbox.style.setProperty('--pv-bg', bg);
         sandbox.style.setProperty('--pv-surface', surface);
+        sandbox.style.setProperty('--pv-surface-text', surfaceText);
         sandbox.style.setProperty('--pv-primary', primary);
         sandbox.style.setProperty('--pv-secondary', secondary);
+        sandbox.style.setProperty('--pv-secondary-text', secondaryText);
         sandbox.style.setProperty('--pv-accent', accent);
         sandbox.style.setProperty('--pv-text', text);
-        
-        const primaryText = window.Accessibility ? window.Accessibility.getContrastTextColor(primary) : '#fff';
         sandbox.style.setProperty('--pv-primary-text', primaryText);
     }
 
-    // Listen to changes globally
     window.addEventListener('paletteChanged', () => {
         if (modal.style.display === 'flex') {
             updatePreviewColors();

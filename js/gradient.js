@@ -5,32 +5,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnLinear = document.getElementById('grad-linear');
     const btnRadial = document.getElementById('grad-radial');
     const btnCopy = document.getElementById('copy-grad');
-    
-    let currentType = 'linear'; // 'linear' or 'radial'
+
+    let currentType = 'linear';
     let currentCSS = '';
 
     function updateGradient(colors) {
-        if (!preview) return;
-        
-        let bgStyle = '';
-        if (currentType === 'linear') {
-            bgStyle = `linear-gradient(135deg, ${colors.join(', ')})`;
-        } else {
-            bgStyle = `radial-gradient(circle, ${colors.join(', ')})`;
-        }
-        
+        if (!preview || !colors || colors.length === 0) return;
+
+        const bgStyle = currentType === 'linear'
+            ? `linear-gradient(135deg, ${colors.join(', ')})`
+            : `radial-gradient(circle, ${colors.join(', ')})`;
+
         preview.style.background = bgStyle;
         preview.style.backgroundSize = '200% 200%';
         currentCSS = `background: ${bgStyle};`;
     }
 
-    // Listen to palette changes to automatically update gradient
     window.addEventListener('paletteChanged', (e) => {
-        const colors = e.detail.colors;
-        updateGradient(colors);
+        updateGradient(e.detail.colors);
     });
 
-    // Toggle gradient type
     if (btnLinear && btnRadial) {
         btnLinear.classList.add('active');
 
@@ -53,22 +47,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Copy CSS
     if (btnCopy) {
         btnCopy.addEventListener('click', () => {
-            if (currentCSS) {
-                navigator.clipboard.writeText(currentCSS).then(() => {
-                    const toast = document.getElementById('toast');
-                    toast.textContent = `Gradient CSS Copied!`;
-                    toast.classList.add('show');
-                    setTimeout(() => toast.classList.remove('show'), 2000);
-                });
+            if (!currentCSS) return;
+            if (window.PaletteState) {
+                window.PaletteState.copyToClipboard(currentCSS, 'Gradient CSS copied!');
             }
         });
     }
-    
-    // Initial setup if PaletteState exists already
-    if(window.PaletteState && window.PaletteState.colors) {
+
+    if (window.PaletteState && window.PaletteState.colors) {
         updateGradient(window.PaletteState.colors.map(c => c.hex));
     }
 });

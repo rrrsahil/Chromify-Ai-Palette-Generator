@@ -1,7 +1,24 @@
-// accessibility.js - Contrast and Luminance calculation
+// accessibility.js - Contrast and luminance calculation utilities
 
 /**
- * Calculate the relative luminance of a color
+ * Normalize a 3-digit or 6-digit hex color string to 6-digit uppercase format without '#'
+ * @param {string} hexCode - Hex color code
+ * @returns {string} 6-character hex string or '000000' if invalid
+ */
+function normalizeHex(hexCode) {
+    if (!hexCode || typeof hexCode !== 'string') return '000000';
+    let clean = hexCode.trim().replace('#', '');
+    if (/^[0-9A-Fa-f]{3}$/.test(clean)) {
+        clean = clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2];
+    }
+    if (!/^[0-9A-Fa-f]{6}$/.test(clean)) {
+        return '000000';
+    }
+    return clean.toUpperCase();
+}
+
+/**
+ * Calculate the relative luminance of an RGB color
  * @param {number} r - Red (0-255)
  * @param {number} g - Green (0-255)
  * @param {number} b - Blue (0-255)
@@ -18,53 +35,47 @@ function getLuminance(r, g, b) {
 }
 
 /**
- * Determine best text color (black or white) based on background hex
+ * Determine best text color (dark slate or white) based on background hex
  * @param {string} hexCode - Hex color code
- * @returns {string} '#000000' or '#FFFFFF'
+ * @returns {string} '#1F2937' or '#FFFFFF'
  */
 function getContrastTextColor(hexCode) {
-    // Remove # if present
-    hexCode = hexCode.replace('#', '');
-    
-    // Convert to RGB
-    const r = parseInt(hexCode.substr(0, 2), 16);
-    const g = parseInt(hexCode.substr(2, 2), 16);
-    const b = parseInt(hexCode.substr(4, 2), 16);
-    
-    // Get luminance
+    const clean = normalizeHex(hexCode);
+    const r = parseInt(clean.substring(0, 2), 16);
+    const g = parseInt(clean.substring(2, 4), 16);
+    const b = parseInt(clean.substring(4, 6), 16);
+
     const luminance = getLuminance(r, g, b);
-    
-    // Return white for dark colors, black for light colors
     return luminance > 0.179 ? '#1F2937' : '#FFFFFF';
 }
 
 /**
- * Calculate Contrast Ratio between two hex colors
- * @param {string} hex1 
- * @param {string} hex2 
- * @returns {number} Ratio
+ * Calculate WCAG contrast ratio between two hex colors
+ * @param {string} hex1
+ * @param {string} hex2
+ * @returns {number} Contrast ratio
  */
 function getContrastRatio(hex1, hex2) {
     const getRGB = (hex) => {
-        hex = hex.replace('#', '');
+        const clean = normalizeHex(hex);
         return [
-            parseInt(hex.substr(0, 2), 16),
-            parseInt(hex.substr(2, 2), 16),
-            parseInt(hex.substr(4, 2), 16)
+            parseInt(clean.substring(0, 2), 16),
+            parseInt(clean.substring(2, 4), 16),
+            parseInt(clean.substring(4, 6), 16)
         ];
     };
-    
+
     const lum1 = getLuminance(...getRGB(hex1));
     const lum2 = getLuminance(...getRGB(hex2));
-    
+
     const lightest = Math.max(lum1, lum2);
     const darkest = Math.min(lum1, lum2);
-    
+
     return (lightest + 0.05) / (darkest + 0.05);
 }
 
-// Export functions to global scope
 window.Accessibility = {
+    normalizeHex,
     getContrastTextColor,
     getContrastRatio
 };

@@ -8,54 +8,52 @@ const ColorInfoModal = {
 
     injectModalHTML() {
         const modalHTML = `
-        <div id="color-info-modal" class="modal-overlay" style="display: none; z-index: 3000;">
+        <div id="color-info-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="info-color-name" style="display: none; z-index: 3000;">
             <div class="modal-content fade-in-up" style="max-width: 600px; padding: 0;">
-                
-                <div id="info-modal-header" style="height: 120px; border-top-left-radius: var(--radius-lg); border-top-right-radius: var(--radius-lg); position: relative; display: flex; align-items:flex-start; justify-content:flex-end; padding: 16px;">
-                    <button class="btn-icon btn-sm" id="close-info-modal" style="background: rgba(255,255,255,0.3); color: #000; backdrop-filter: blur(4px);">
+                <div id="info-modal-header" class="info-modal-banner">
+                    <button type="button" class="btn-icon btn-sm" id="close-info-modal" aria-label="Close color details">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
 
-                <div class="modal-body" style="padding: 24px;">
-                    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top: -60px; margin-bottom: 24px;">
-                        <div id="info-color-swatch" style="width: 80px; height: 80px; border-radius: 50%; border: 4px solid var(--card-bg); box-shadow: var(--shadow-md);"></div>
+                <div class="modal-body info-modal-body">
+                    <div class="info-swatch-row">
+                        <div id="info-color-swatch" class="info-color-swatch"></div>
                     </div>
 
-                    <h2 id="info-color-name" style="margin-bottom: 8px; font-size: 28px;">Color Name</h2>
-                    
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;">
-                        <div style="background: var(--bg-color); padding: 12px; border-radius: 8px;">
-                            <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight:700;">HEX</div>
-                            <div id="info-hex" style="font-family: monospace; font-size: 16px; font-weight:600; margin-top:4px;">#000000</div>
+                    <h2 id="info-color-name" class="info-color-title">Color Name</h2>
+
+                    <div class="info-metrics-grid">
+                        <div class="info-metric-box" data-copy-target="info-hex" title="Click to copy HEX">
+                            <div class="info-metric-label">HEX</div>
+                            <div id="info-hex" class="info-metric-value mono">#000000</div>
                         </div>
-                        <div style="background: var(--bg-color); padding: 12px; border-radius: 8px;">
-                            <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight:700;">RGB</div>
-                            <div id="info-rgb" style="font-family: monospace; font-size: 16px; font-weight:600; margin-top:4px;">0, 0, 0</div>
+                        <div class="info-metric-box" data-copy-target="info-rgb" title="Click to copy RGB">
+                            <div class="info-metric-label">RGB</div>
+                            <div id="info-rgb" class="info-metric-value mono">0, 0, 0</div>
                         </div>
-                        <div style="background: var(--bg-color); padding: 12px; border-radius: 8px;">
-                            <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight:700;">HSL</div>
-                            <div id="info-hsl" style="font-family: monospace; font-size: 16px; font-weight:600; margin-top:4px;">0°, 0%, 0%</div>
+                        <div class="info-metric-box" data-copy-target="info-hsl" title="Click to copy HSL">
+                            <div class="info-metric-label">HSL</div>
+                            <div id="info-hsl" class="info-metric-value mono">0°, 0%, 0%</div>
                         </div>
-                        <div style="background: var(--bg-color); padding: 12px; border-radius: 8px;">
-                            <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight:700;">Contrast (vs White)</div>
-                            <div id="info-contrast" style="font-size: 16px; font-weight:600; margin-top:4px;">21.0:1</div>
+                        <div class="info-metric-box">
+                            <div class="info-metric-label">Contrast (vs White)</div>
+                            <div id="info-contrast" class="info-metric-value">21.0:1</div>
                         </div>
                     </div>
 
-                    <h3 style="margin-bottom: 12px; font-size: 18px; display:flex; align-items:center; gap:8px;">
-                        <i class="fa-solid fa-brain" style="color:var(--primary)"></i> Color Psychology
+                    <h3 class="info-subhead">
+                        <i class="fa-solid fa-brain" aria-hidden="true"></i> Color Psychology
                     </h3>
-                    <div style="background: var(--bg-color); border-left: 3px solid var(--primary); padding: 16px; border-radius: 8px; margin-bottom: 24px;">
+                    <div class="info-psych-box">
                         <p style="margin-bottom: 8px;"><strong>Meaning:</strong> <span id="info-meaning">...</span></p>
                         <p><strong>Best For:</strong> <span id="info-bestfor">...</span></p>
                     </div>
 
-                    <h3 style="margin-bottom: 12px; font-size: 18px; display:flex; align-items:center; gap:8px;">
-                        <i class="fa-solid fa-shapes" style="color:var(--primary)"></i> Similar Colors
+                    <h3 class="info-subhead">
+                        <i class="fa-solid fa-shapes" aria-hidden="true"></i> Similar Colors
                     </h3>
-                    <div id="info-similar-colors" style="display:flex; gap: 12px;"></div>
-
+                    <div id="info-similar-colors" class="info-similar-list"></div>
                 </div>
             </div>
         </div>
@@ -67,15 +65,28 @@ const ColorInfoModal = {
         const modal = document.getElementById('color-info-modal');
         const closeBtn = document.getElementById('close-info-modal');
 
-        if(closeBtn) {
-            closeBtn.addEventListener('click', () => modal.style.display = 'none');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
         }
 
         window.addEventListener('click', (e) => {
             if (e.target === modal) modal.style.display = 'none';
         });
 
-        // Listen for open events
+        // Click to copy HEX/RGB/HSL inside modal
+        modal.querySelectorAll('[data-copy-target]').forEach(box => {
+            box.style.cursor = 'pointer';
+            box.addEventListener('click', () => {
+                const targetId = box.getAttribute('data-copy-target');
+                const val = document.getElementById(targetId)?.textContent;
+                if (val && window.PaletteState) {
+                    window.PaletteState.copyToClipboard(val, `${val} copied!`);
+                }
+            });
+        });
+
         window.addEventListener('openColorInfo', (e) => {
             if (e.detail && e.detail.hex) {
                 this.populateModal(e.detail.hex);
@@ -85,93 +96,87 @@ const ColorInfoModal = {
     },
 
     populateModal(hex) {
-        // Basic Elements
-        document.getElementById('info-modal-header').style.backgroundColor = hex;
-        document.getElementById('info-color-swatch').style.backgroundColor = hex;
-        
-        // Name
-        const name = window.ColorNameEngine ? window.ColorNameEngine.getClosestColorName(hex) : 'Unknown Color';
+        const cleanHex = window.Accessibility ? window.Accessibility.normalizeHex(hex) : hex.replace('#', '').toUpperCase();
+        const fullHex = '#' + cleanHex;
+
+        document.getElementById('info-modal-header').style.backgroundColor = fullHex;
+        document.getElementById('info-color-swatch').style.backgroundColor = fullHex;
+
+        const name = window.ColorNameEngine ? window.ColorNameEngine.getClosestColorName(fullHex) : 'Unknown Color';
         document.getElementById('info-color-name').textContent = name;
-        
-        // Data formats
-        const rDb = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-        const r=parseInt(rDb[1],16), g=parseInt(rDb[2],16), b=parseInt(rDb[3],16);
-        
-        document.getElementById('info-hex').textContent = hex.toUpperCase();
+
+        const r = parseInt(cleanHex.substring(0, 2), 16);
+        const g = parseInt(cleanHex.substring(2, 4), 16);
+        const b = parseInt(cleanHex.substring(4, 6), 16);
+
+        document.getElementById('info-hex').textContent = fullHex;
         document.getElementById('info-rgb').textContent = `${r}, ${g}, ${b}`;
-        
-        const hslArr = this.rgbToHsl(r,g,b);
+
+        const hslArr = this.rgbToHsl(r, g, b);
         document.getElementById('info-hsl').textContent = `${Math.round(hslArr[0])}°, ${Math.round(hslArr[1])}%, ${Math.round(hslArr[2])}%`;
-        
-        // Contrast
+
         let contrastRatio = 'N/A';
         if (window.Accessibility) {
-             const textColor = window.Accessibility.getContrastTextColor(hex);
-             contrastRatio = window.Accessibility.getContrastRatio(hex, "#FFFFFF").toFixed(1) + ':1';
-             document.getElementById('close-info-modal').style.color = textColor;
+            const textColor = window.Accessibility.getContrastTextColor(fullHex);
+            contrastRatio = window.Accessibility.getContrastRatio(fullHex, '#FFFFFF').toFixed(1) + ':1';
+            const closeBtn = document.getElementById('close-info-modal');
+            closeBtn.style.color = textColor;
+            closeBtn.style.background = textColor === '#FFFFFF' ? 'rgba(0,0,0,0.28)' : 'rgba(255,255,255,0.45)';
         }
         document.getElementById('info-contrast').textContent = contrastRatio;
 
-        // Psychology
-        if(window.PsychologyEngine) {
-            const psych = window.PsychologyEngine.getPsychology(hex);
+        if (window.PsychologyEngine) {
+            const psych = window.PsychologyEngine.getPsychology(fullHex);
             document.getElementById('info-meaning').textContent = psych.meaning;
             document.getElementById('info-bestfor').textContent = psych.bestFor;
         }
 
-        // Similarity Engine - Find visually similar colors from dataset
-        this.renderSimilarColors(hex, hslArr);
+        this.renderSimilarColors(fullHex, hslArr);
     },
 
     renderSimilarColors(targetHex, targetHsl) {
         const container = document.getElementById('info-similar-colors');
         container.innerHTML = '';
-        if(!window.ColorNameEngine || !window.ColorNameEngine.colorList) return;
+        if (!window.ColorNameEngine || !window.ColorNameEngine.colorList) return;
 
-        // Find closest colors using Euclidean distance in HSL cylinder
-        let distances = window.ColorNameEngine.colorList.map(c => {
+        const distances = window.ColorNameEngine.colorList.map(c => {
             const chsl = this.rgbToHsl(c.rgb[0], c.rgb[1], c.rgb[2]);
-            // Hue distance needs circular math
             let hDiff = Math.abs(chsl[0] - targetHsl[0]);
             if (hDiff > 180) hDiff = 360 - hDiff;
-            
+
             const dist = Math.sqrt(
-                Math.pow(hDiff, 2) + 
-                Math.pow((chsl[1] - targetHsl[1]) * 0.5, 2) + 
+                Math.pow(hDiff, 2) +
+                Math.pow((chsl[1] - targetHsl[1]) * 0.5, 2) +
                 Math.pow((chsl[2] - targetHsl[2]) * 0.5, 2)
             );
             return { color: c, distance: dist };
         });
 
-        // Sort and exclude exact match (distance = 0)
-        distances.sort((a,b) => a.distance - b.distance);
+        distances.sort((a, b) => a.distance - b.distance);
         const similars = distances.filter(d => d.color.hex.toUpperCase() !== targetHex.toUpperCase()).slice(0, 5);
 
         similars.forEach(item => {
             const hex = item.color.hex;
-            const div = document.createElement('div');
-            div.style.cssText = `
-                width: 48px; height: 48px; border-radius: 8px; background: ${hex}; 
-                cursor: pointer; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.1);
-            `;
-            div.title = `${item.color.name} (${hex})`;
-            div.addEventListener('click', () => {
-                // Clicking a similar color opens its info implicitly
-                this.populateModal(hex);
-            });
-            container.appendChild(div);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'similar-color-chip';
+            btn.style.background = hex;
+            btn.title = `${item.color.name} (${hex})`;
+            btn.setAttribute('aria-label', `${item.color.name} ${hex}`);
+            btn.addEventListener('click', () => this.populateModal(hex));
+            container.appendChild(btn);
         });
     },
 
     rgbToHsl(r, g, b) {
-        r /= 255, g /= 255, b /= 255;
-        let max = Math.max(r, g, b), min = Math.min(r, g, b);
+        r /= 255; g /= 255; b /= 255;
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
         let h, s, l = (max + min) / 2;
 
         if (max === min) {
-            h = s = 0; // achromatic
+            h = s = 0;
         } else {
-            let d = max - min;
+            const d = max - min;
             s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
             switch (max) {
                 case r: h = (g - b) / d + (g < b ? 6 : 0); break;

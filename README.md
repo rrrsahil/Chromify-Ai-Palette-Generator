@@ -1,428 +1,198 @@
-# 🎨 Chromify – AI Palette Generator
+# 🎨 Chromify — AI Color Palette Generator
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-green?style=for-the-badge)](https://chromify-ai-palette-generator.netlify.app/)
-[![HTML](https://img.shields.io/badge/HTML5-Structure-orange?style=for-the-badge\&logo=html5)]()
-[![CSS](https://img.shields.io/badge/CSS3-Styling-blue?style=for-the-badge\&logo=css3)]()
-[![JavaScript](https://img.shields.io/badge/JavaScript-Logic-yellow?style=for-the-badge\&logo=javascript)]()
+[![HTML5](https://img.shields.io/badge/HTML5-Structure-orange?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-Styling-blue?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-yellow?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-Chromify is a **modern AI-inspired color palette generator** designed for developers and designers.
-Built completely with **Vanilla HTML, CSS, and JavaScript**, it provides a powerful set of tools to generate, analyze, and export color palettes for modern UI design.
-
-Inspired by design tools like **Figma, Coolors, Linear, and Stripe**, Chromify combines **beautiful UI, smooth animations, and intelligent color tools** into a lightweight web application.
+A responsive, modern **AI-inspired Color Palette Generator** built with **Vanilla HTML5, CSS3, and JavaScript** featuring smart keyword/theme generation, color harmony rules, WCAG contrast checking, image color extraction, live UI previews, and multi-format exports.
 
 ---
 
-# 🌐 Live Demo
+## 🌐 Live Demo
 
-🔗 https://chromify-ai-palette-generator.netlify.app/
-
----
-
-# ✨ Key Features
-
-## 🎨 Palette Generator
-
-Generate stunning **5-color palettes instantly** with a single click.
-
-Features include:
-
-* Random palette generation
-* Smooth animated transitions
-* Smart color balance
+🚀 **Visit Website:** [Chromify — AI Color Palette Generator](https://chromify-ai-palette-generator.netlify.app/)
 
 ---
 
-## 🔒 Lock Colors
+## 📑 Table of Contents
 
-Lock individual colors so they remain unchanged when generating new palettes.
-
-Example workflow:
-
-1. Generate palette
-2. Lock the color you like
-3. Generate again
-4. Only unlocked colors change
-
----
-
-## 📋 Copy Color Codes
-
-Click any color to copy its **HEX value instantly**.
-
-Includes:
-
-* Tooltip feedback
-* Smooth micro-interaction animation
+- [Overview](#-overview)
+- [Features](#-features)
+- [Screenshots](#-screenshots)
+- [Technologies Used](#-technologies-used)
+- [Project Structure](#-project-structure)
+- [Run Locally](#-run-locally)
+- [Deployment](#-deployment)
+- [Future Improvements](#-future-improvements)
+- [License](#-license)
+- [Author](#-author)
 
 ---
 
-## 🌗 Dark Mode
+## 📌 Overview
 
-Switch between **light and dark themes** with smooth animated transitions.
+**Chromify** helps developers and UI/UX designers generate, inspect, and export balanced 5-color palettes without external frameworks or build tools.
 
-* Saves preference using **LocalStorage**
-* Fully responsive UI themes
-
----
-
-## 🎨 Gradient Generator
-
-Create gradients using palette colors.
-
-Supported types:
-
-* Linear gradients
-* Radial gradients
-* Multi-color gradients
-
-Example output:
-
-```css
-background: linear-gradient(45deg, #ff5733, #4caf50, #2196f3);
-```
+Every interaction runs client-side with instant visual feedback: lock favorite swatches, generate palettes from natural theme keywords (like `coffee shop` or `neon cyberpunk`) or base HEX codes, extract dominant colors from uploaded images using k-means clustering, check WCAG contrast ratios in real time, preview palettes on live UI components, and export to CSS, Tailwind, JSON, or PNG.
 
 ---
 
-## ♿ Accessibility Checker
+## ✨ Features
 
-Chromify includes an integrated **WCAG contrast checker**.
-
-This helps ensure text remains readable against backgrounds.
-
-Features:
-
-* Contrast ratio calculation
-* Accessibility warnings
-* UI readability indicators
-
----
-
-## 💾 Save Palettes
-
-Users can save palettes locally using **LocalStorage**.
-
-Capabilities:
-
-* Save favorite palettes
-* Reuse saved palettes
-* Persistent storage in browser
+- 🎨 **Instant 5-Color Palette Generator:** Generate harmonious or random 5-color palettes with a single click or by pressing `Space`.
+- 🔒 **Color Locking:** Lock individual swatches to preserve them while regenerating the remaining colors.
+- 🧠 **Smart Palette Engine & Harmony Modes:** Enter theme keywords (e.g., `coffee shop`, `ocean`, `retro 80s`, `neon cyberpunk`), color families, or a base HEX code (e.g., `#2563EB`) with `Analogous`, `Complementary`, `Triadic`, `Split Complementary`, `Tetradic`, and `Monochromatic` harmony modes.
+- 🖼️ **Image Color Extraction:** Upload any image to extract 5 dominant, luminance-sorted colors directly in the browser via HTML5 Canvas k-means clustering.
+- ♿ **WCAG Contrast & Accessibility Checker:** Displays real-time contrast ratios and pass/warning indicators on every swatch.
+- 🔍 **Color Info, Psychology & Similar Colors Modal:** Click any swatch to view HEX, RGB, HSL, WCAG contrast, color psychology meaning, recommended use cases, and visually similar shades.
+- 🖥️ **Live UI Preview Mode:** Test the active palette applied directly to a sample navbar, hero section, buttons, and feature cards.
+- ⚖️ **Side-by-Side Palette Comparison:** Compare your active palette against any saved palette with an average text-readability verdict.
+- 🌈 **Gradient Generator:** Preview live animated `Linear` and `Radial` gradients from your palette and copy the CSS with one click.
+- ⏪ **Undo / Redo & Shareable URL State:** Navigate palette history with Undo/Redo buttons or browser Back/Forward, and share palettes via `?palette=` query parameters.
+- 💾 **Saved Palettes (`LocalStorage`):** Bookmark favorite palettes locally, reapply them anytime, or clear them with confirmation.
+- 📦 **Multi-Format Export:** Copy CSS custom properties or Tailwind CSS config, or download `.json` and `.png` palette cards.
+- 🌗 **Light & Dark Mode + Reduced Motion Support:** Smooth theme switching persisted in `LocalStorage` and full `@media (prefers-reduced-motion: reduce)` support.
 
 ---
 
-## 📦 Export Options
+## 📸 Screenshots
 
-Chromify allows exporting palettes in multiple formats.
+### Home Page (Light Mode)
+![Chromify Light Mode](screenshots/home.png)
 
-### CSS Variables
+### Dark Mode
+![Chromify Dark Mode](screenshots/dark-mode.png)
 
-```css
-:root {
---color1: #ff5733;
---color2: #4caf50;
---color3: #2196f3;
-}
-```
+### Color Info & Psychology Modal
+![Chromify Color Info Modal](screenshots/color-info.png)
 
-### JSON
+### Live UI Preview Mode
+![Chromify UI Preview Modal](screenshots/ui-preview.png)
 
-```json
-{
-"palette": ["#ff5733", "#4caf50", "#2196f3"]
-}
-```
-
-### PNG Export
-
-Download your palette as a **shareable image**.
+### Mobile Responsive View
+![Chromify Mobile View](screenshots/mobile.png)
 
 ---
 
-# 🎯 Intelligent Color Features
+## 🛠️ Technologies Used
 
-## 🔎 Smart Color Search
-
-Users can type **color names, themes, or keywords**.
-
-Examples:
-
-```
-green
-blue
-lavender
-mint
-sunset
-ocean
-forest
-cyberpunk
-```
-
-Chromify intelligently generates palettes related to the keyword.
-
-Example:
-
-Input
-
-```
-forest
-```
-
-Generated palette
-
-```
-#14532D
-#166534
-#15803D
-#22C55E
-#4ADE80
-```
+| Technology | Purpose |
+|---|---|
+| **HTML5** | Semantic structure, accessible modals, and Canvas API integration |
+| **CSS3** | Custom properties, Grid/Flexbox responsive layout, animations, and dark mode |
+| **Vanilla JavaScript (ES6+)** | Modular color math, k-means image extraction, history, and DOM state |
+| **Font Awesome 6** | Crisp vector iconography across controls, modals, and swatches |
+| **Google Fonts (Urbanist)** | Clean geometric sans-serif typography |
+| **Web Storage & History APIs** | Persistent saved palettes, theme preference, and shareable URLs |
 
 ---
 
-## 🧠 AI Color Theme Generator
+## 📂 Project Structure
 
-Chromify can generate palettes from **creative themes**.
-
-Example:
-
-Input
-
-```
-coffee shop
-```
-
-Generated palette
-
-```
-#6F4E37
-#8B5E3C
-#C4A484
-#E6CCB2
-#F5E6D3
-```
-
----
-
-## 🏷 Color Name Detection
-
-Each generated color also displays the **closest human-readable color name**.
-
-Example
-
-```
-#2563EB → Royal Blue
-#22C55E → Emerald Green
-#FED415 → Golden Yellow
-```
-
----
-
-## 🎨 Color Information Panel
-
-Clicking a color opens a **detailed color analysis panel**.
-
-Information includes:
-
-```
-HEX value
-RGB value
-HSL value
-Color name
-Contrast ratio
-```
-
-Example
-
-```
-HEX: #2563EB
-RGB: 37, 99, 235
-HSL: 221°, 83%, 53%
-Name: Royal Blue
-Contrast Ratio: 8.2
-```
-
----
-
-## 🧠 Color Psychology Insights
-
-Chromify also explains **color meanings and best use cases**.
-
-Example
-
-**Blue**
-
-Meaning:
-Trust • Stability • Technology
-
-Best used for:
-
-* SaaS dashboards
-* Finance apps
-* Corporate branding
-
----
-
-# 🧱 Tech Stack
-
-Chromify is built with **pure frontend technologies**.
-
-**Frontend**
-
-* HTML5
-* CSS3
-* Vanilla JavaScript (ES6+)
-
-**Browser APIs**
-
-* LocalStorage API
-* Clipboard API
-* Canvas API
-
-No heavy frameworks like React or Vue were used.
-
----
-
-# 📂 Project Structure
-
-```
-chromify-ai-palette-generator
+```text
+Chromify-Ai-Palette-Generator/
 │
-├── index.html
-├── README.md
+├── index.html                  # Main application markup
+├── LICENSE                     # MIT License
+├── README.md                   # Project documentation
+│
+├── assets/
+│   └── favicon.svg             # Custom Chromify SVG favicon
+│
+├── screenshots/                # Desktop, modal, dark-mode, and mobile screenshots
+│   ├── home.png
+│   ├── dark-mode.png
+│   ├── color-info.png
+│   ├── ui-preview.png
+│   └── mobile.png
 │
 ├── css/
-│   ├── main.css
-│   ├── components.css
-│   ├── animations.css
-│   └── darkmode.css
+│   ├── main.css                # Design tokens, base typography, grid & footer
+│   ├── components.css          # Cards, swatches, buttons, modals & responsive rules
+│   ├── animations.css          # Ripples, transitions & prefers-reduced-motion
+│   └── darkmode.css            # Dark theme variable & component overrides
 │
-├── js/
-│   ├── app.js
-│   ├── palette.js
-│   ├── gradient.js
-│   ├── accessibility.js
-│   ├── export.js
-│   └── storage.js
-│
-└── assets/
-    ├── icons
-    └── images
+└── js/
+    ├── accessibility.js        # Luminance, contrast text & WCAG ratio math
+    ├── app.js                  # Theme toggle & button ripple effects
+    ├── color-info.js           # Color details modal & HSL similarity engine
+    ├── color-mapper.js         # Predefined themes, color families & synonyms
+    ├── color-name.js           # Nearest human-readable color name matcher
+    ├── color-search.js         # Autocomplete dropdown & theme detection badge
+    ├── compare.js              # Side-by-side palette contrast comparison modal
+    ├── export.js               # CSS, Tailwind, JSON & PNG export handlers
+    ├── gradient.js             # Linear/radial gradient preview & CSS copy
+    ├── harmony.js              # HEX/HSL conversions & color harmony generator
+    ├── history.js              # Undo/Redo stack & URL query state sync
+    ├── image-extractor.js      # Canvas pixel sampling & k-means color extraction
+    ├── palette.js              # Core palette state, shortcuts & swatch rendering
+    ├── psychology.js           # Hue-based color psychology meanings & use cases
+    ├── storage.js              # LocalStorage persistence for saved palettes
+    ├── theme-generator.js      # Keyword parsing & contextual theme routing
+    └── ui-preview.js           # Live UI component sandbox modal
 ```
 
 ---
 
-# 🚀 Running the Project
+## 🚀 Run Locally
 
-1. Clone the repository
+### 1. Clone the repository
 
-```
-git clone https://github.com/rrrsahil/chromify-ai-palette-generator.git
-```
-
-2. Open the project folder
-
-3. Launch the project
-
-```
-Open index.html in your browser
+```bash
+git clone https://github.com/rrrsahil/Chromify-Ai-Palette-Generator.git
+cd Chromify-Ai-Palette-Generator
 ```
 
-No installation or build tools required.
+### 2. Start a local static server
+
+Using Python:
+
+```bash
+python -m http.server 8000
+```
+
+Or using Node.js:
+
+```bash
+npx serve .
+```
+
+Open your browser and visit `http://localhost:8000` (or the port shown in your terminal).
 
 ---
 
-# 🖥 UI Design Highlights
+## 🌐 Deployment
 
-Chromify focuses heavily on **modern UI/UX design**.
+Chromify is a zero-build static web application and can be deployed in seconds:
 
-Includes:
-
-* Soft rounded cards
-* Smooth hover animations
-* Gradient effects
-* Floating UI elements
-* Premium micro-interactions
-
-Typography uses the **Urbanist font family** for a clean geometric aesthetic.
+- **Netlify:** Drag and drop the project folder into Netlify Drop, or connect the GitHub repository with an empty build command and `/` publish directory.
+- **GitHub Pages:** Go to **Settings → Pages**, select the `main` branch and `/ (root)` folder, and save.
+- **Vercel:** Import the GitHub repository as a static site (no build command or framework preset required).
 
 ---
 
-# 📱 Responsive Design
+## 🔮 Future Improvements
 
-The layout works perfectly across devices.
-
-Supported screens:
-
-* Desktop
-* Tablet
-* Mobile
-
-Built using **CSS Grid and Flexbox**.
+- 🎨 **Color Blindness Simulator:** Preview palettes under Protanopia, Deuteranopia, and Tritanopia filters.
+- 🔀 **Drag-and-Drop Swatch Reordering:** Reorder palette colors directly via pointer drag or keyboard controls.
+- 📤 **SVG & SCSS Export Formats:** Add downloadable SVG swatch cards and SCSS variable exports.
+- 🎚️ **Per-Swatch Hue/Saturation/Lightness Sliders:** Fine-tune individual colors inline without leaving the main grid.
 
 ---
 
-# 🔮 Future Enhancements
+## 📄 License
 
-Upcoming features planned for Chromify:
-
-### AI Enhancements
-
-* AI color harmony engine
-* AI brand color generator
-* AI logo palette extractor
-
-### Design Tools
-
-* Design system generator
-* Tailwind theme export
-* UI preview mode
-
-### Advanced Features
-
-* Image color extractor
-* Palette comparison tool
-* Palette history (undo/redo)
-
-### Integrations
-
-* Figma plugin
-* VS Code extension
-* Community palette gallery
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 
-# 🤝 Contributing
+## 👨‍💻 Author
 
-Contributions are welcome.
+**Alok Pandit**
 
-Steps:
-
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Submit a pull request
+- GitHub: [@rrrsahil](https://github.com/rrrsahil)
 
 ---
 
-## 📜 License
-
-This project is licensed under the **MIT License**.
-
-See the full license here:  
-[MIT License](LICENSE)
-
----
-
-# ⭐ Support
-
-If you like this project, please consider **starring the repository**.
-
-It helps support further development.
-
----
-
-# 👨‍💻 Author
-
-Developed by **Alok Pandit**
-
-GitHub
-https://github.com/rrrsahil
+If you find this project useful, consider giving it a ⭐ on GitHub!
