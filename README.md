@@ -70,9 +70,6 @@ Every interaction runs client-side with instant visual feedback: lock favorite s
 ### Live UI Preview Mode
 ![Chromify UI Preview Modal](screenshots/ui-preview.png)
 
-### Mobile Responsive View
-![Chromify Mobile View](screenshots/mobile.png)
-
 ---
 
 ## 🛠️ Technologies Used
